@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كاتورا · KATOURA Specialty Coffee · تبوك</title>
+<meta name="description" content="كاتورا — قهوة مختصة في تبوك. أجواء هادئة وراقية، حلويات لذيذة، وبسبوسة كاتورا الشهيرة. حي المصيف، تبوك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css">
+<style>
+:root{
+  --green:#2f4034; --green-d:#222e26; --green-l:#3c5345;
+  --cream:#f4efe4; --cream-2:#ece4d4; --sand:#e6dcc7;
+  --copper:#b0824f; --copper-l:#c89a66; --ink:#2a2620;
+  --muted:#6e6a5e; --line:rgba(42,38,32,.12);
+  --shadow:0 18px 50px -20px rgba(34,46,38,.4);
+  --f-ar-d:'El Messiri',serif; --f-ar:'Tajawal',sans-serif;
+  --f-en-d:'Fraunces',serif; --f-en:'Jost',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--f-ar);background:var(--cream);color:var(--ink);line-height:1.8;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+section{position:relative}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.en{font-family:var(--f-en);direction:ltr;letter-spacing:.06em}
+.en-d{font-family:var(--f-en-d);direction:ltr}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* nav */
+nav{position:fixed;top:0;right:0;left:0;z-index:90;padding:18px 0;transition:.45s}
+nav.scrolled{background:rgba(244,239,228,.92);backdrop-filter:blur(14px);box-shadow:0 6px 30px -18px rgba(34,46,38,.5);padding:11px 0}
+.nav-in{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;color:var(--cream);transition:.45s}
+nav.scrolled .brand{color:var(--green)}
+.brand .mark{width:34px;height:34px;flex:none}
+.brand b{font-family:var(--f-en-d);font-weight:600;font-size:1.35rem;letter-spacing:.18em;direction:ltr}
+.nav-links{display:flex;gap:34px;align-items:center}
+.nav-links a{color:var(--cream);font-size:.97rem;font-weight:500;position:relative;transition:.3s;opacity:.92}
+nav.scrolled .nav-links a{color:var(--ink)}
+.nav-links a::after{content:"";position:absolute;bottom:-6px;right:0;width:0;height:1.5px;background:var(--copper);transition:.35s}
+.nav-links a:hover::after{width:100%}
+.nav-links a:hover{opacity:1}
+.burger{display:none;background:none;border:none;cursor:pointer;color:var(--cream);font-size:1.7rem}
+nav.scrolled .burger{color:var(--green)}
+
+/* mobile nav */
+#mnav{position:fixed;inset:0;z-index:120;background:var(--green-d);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transform:translateX(100%);transition:.5s cubic-bezier(.6,.05,.2,1);visibility:hidden}
+#mnav.open{transform:none;visibility:visible}
+#mnav a{color:var(--cream);font-size:1.5rem;font-family:var(--f-ar-d);padding:12px}
+#mnav .x{position:absolute;top:24px;left:24px;font-size:2rem;color:var(--cream);background:none;border:none}
+#mnav .mlogo{font-family:var(--f-en-d);letter-spacing:.2em;color:var(--copper-l);font-size:1.1rem;margin-bottom:18px;direction:ltr}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url(img/hero.jpg) center/cover;transform:scale(1.06)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(34,46,38,.9) 0%,rgba(34,46,38,.62) 45%,rgba(34,46,38,.25) 100%)}
+.hero-in{position:relative;z-index:2;color:var(--cream);max-width:720px;padding-top:60px}
+.hero .tag{display:inline-flex;align-items:center;gap:9px;font-family:var(--f-en);letter-spacing:.32em;font-size:.74rem;text-transform:uppercase;color:var(--copper-l);border:1px solid rgba(200,154,102,.4);padding:8px 18px;border-radius:40px;margin-bottom:26px}
+.hero h1{font-family:var(--f-ar-d);font-weight:700;font-size:clamp(3rem,9vw,5.6rem);line-height:1.05;margin-bottom:10px}
+.hero .latin{font-family:var(--f-en-d);font-style:italic;font-weight:400;font-size:clamp(1.3rem,3.4vw,2rem);color:var(--cream);opacity:.86;letter-spacing:.04em;direction:ltr;margin-bottom:24px}
+.hero p{font-size:clamp(1.05rem,2.4vw,1.28rem);font-weight:300;max-width:520px;opacity:.95;margin-bottom:38px}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 32px;border-radius:44px;font-family:var(--f-ar);font-weight:500;font-size:1rem;cursor:pointer;transition:.4s;border:1.5px solid transparent}
+.btn-p{background:var(--copper);color:#fff}
+.btn-p:hover{background:var(--copper-l);transform:translateY(-3px)}
+.btn-o{border-color:rgba(244,239,228,.5);color:var(--cream)}
+.btn-o:hover{background:var(--cream);color:var(--green);border-color:var(--cream)}
+.scroll-c{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:3;color:var(--cream);display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--f-en);font-size:.7rem;letter-spacing:.25em;opacity:.8}
+.scroll-c i{font-size:1.4rem;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* marquee */
+.marquee{background:var(--green);color:var(--cream);padding:16px 0;overflow:hidden;white-space:nowrap}
+.mq-track{display:inline-flex;gap:44px;animation:mq 26s linear infinite}
+.mq-track span{font-family:var(--f-en-d);font-style:italic;font-size:1.1rem;display:inline-flex;align-items:center;gap:44px;opacity:.92}
+.mq-track span::after{content:"✦";color:var(--copper-l);font-style:normal}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* sections */
+.sec{padding:108px 0}
+.sec-head{margin-bottom:60px;max-width:680px}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-family:var(--f-en);letter-spacing:.28em;text-transform:uppercase;font-size:.74rem;color:var(--copper);margin-bottom:18px}
+.kicker::before{content:"";width:30px;height:1px;background:var(--copper)}
+.sec h2{font-family:var(--f-ar-d);font-weight:700;font-size:clamp(2rem,5vw,3.1rem);line-height:1.15;margin-bottom:18px;color:var(--green)}
+.sec h2 .latin{display:block;font-family:var(--f-en-d);font-style:italic;font-weight:400;font-size:.5em;color:var(--copper);margin-top:6px;direction:ltr}
+.sec p.lead{font-size:1.12rem;color:var(--muted);font-weight:300}
+
+/* about */
+.about{background:var(--cream)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-txt h2{margin-bottom:24px}
+.about-txt p{color:var(--ink);margin-bottom:18px;font-weight:300;font-size:1.06rem}
+.about-txt .sig{font-family:var(--f-en-d);font-style:italic;color:var(--copper);font-size:1.15rem;direction:ltr}
+.about-media{position:relative}
+.about-media img{border-radius:18px;box-shadow:var(--shadow);width:100%;height:560px;object-fit:cover}
+.about-badge{position:absolute;bottom:-26px;right:-26px;background:var(--green);color:var(--cream);padding:22px 28px;border-radius:16px;box-shadow:var(--shadow);text-align:center}
+.about-badge b{font-family:var(--f-en-d);font-size:2rem;display:block;line-height:1}
+.about-badge span{font-size:.82rem;opacity:.85;font-family:var(--f-ar)}
+.feat-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.feat{display:flex;align-items:center;gap:10px;background:var(--cream-2);border:1px solid var(--line);padding:11px 18px;border-radius:40px;font-size:.92rem;font-weight:500}
+.feat i{color:var(--copper);font-size:1.2rem}
+
+/* signature */
+.sig-sec{background:var(--green);color:var(--cream)}
+.sig-sec .kicker{color:var(--copper-l)}.sig-sec .kicker::before{background:var(--copper-l)}
+.sig-sec h2{color:var(--cream)}
+.sig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:14px}
+.sig-card{background:rgba(244,239,228,.05);border:1px solid rgba(244,239,228,.12);border-radius:18px;overflow:hidden;transition:.45s}
+.sig-card:hover{transform:translateY(-6px);background:rgba(244,239,228,.08);border-color:rgba(200,154,102,.4)}
+.sig-card .ph{height:230px;overflow:hidden}
+.sig-card .ph img{width:100%;height:100%;object-fit:cover;transition:.7s}
+.sig-card:hover .ph img{transform:scale(1.07)}
+.sig-card .bd{padding:24px}
+.sig-card .star{color:var(--copper-l);font-size:.8rem;letter-spacing:.2em;font-family:var(--f-en);margin-bottom:8px}
+.sig-card h3{font-family:var(--f-ar-d);font-size:1.4rem;margin-bottom:6px}
+.sig-card .ename{font-family:var(--f-en-d);font-style:italic;color:var(--copper-l);font-size:.95rem;margin-bottom:12px;direction:ltr}
+.sig-card p{font-size:.94rem;opacity:.82;font-weight:300}
+
+/* menu */
+.menu{background:var(--cream-2)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:44px;justify-content:center}
+.tab{padding:12px 28px;border-radius:40px;border:1.5px solid var(--line);background:transparent;font-family:var(--f-ar);font-weight:500;font-size:1rem;cursor:pointer;transition:.35s;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.tab i{font-size:1.2rem;color:var(--copper)}
+.tab.active{background:var(--green);color:var(--cream);border-color:var(--green)}
+.tab.active i{color:var(--copper-l)}
+.panel{display:none}
+.panel.active{display:block;animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
+.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 56px;max-width:920px;margin:0 auto}
+.m-item{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.m-item .nm{flex:none;max-width:62%}
+.m-item .nm b{font-weight:500;font-size:1.06rem;color:var(--ink)}
+.m-item .nm .e{display:block;font-family:var(--f-en);font-size:.8rem;color:var(--muted);letter-spacing:.04em;direction:ltr;margin-top:1px}
+.m-item .dots{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px)}
+.m-item .pr{flex:none;font-family:var(--f-en-d);font-weight:600;font-size:1.15rem;color:var(--copper);white-space:nowrap}
+.m-item .pr small{font-size:.62em;color:var(--muted);font-weight:400}
+.m-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:34px;font-weight:300}
+
+/* gallery */
+.gallery{background:var(--cream)}
+.g-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px}
+.g-grid figure{overflow:hidden;border-radius:14px;cursor:pointer;position:relative}
+.g-grid img{width:100%;height:100%;object-fit:cover;transition:.7s}
+.g-grid figure:hover img{transform:scale(1.08)}
+.g-grid figure::after{content:"\f06e";font-family:"Phosphor";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(34,46,38,.4);color:#fff;font-size:1.6rem;opacity:0;transition:.4s}
+.g-grid figure:hover::after{opacity:1}
+.tall{grid-row:span 2}.wide{grid-column:span 2}
+
+/* visit */
+.visit{background:var(--green-d);color:var(--cream)}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.visit .kicker{color:var(--copper-l)}.visit .kicker::before{background:var(--copper-l)}
+.visit h2{color:var(--cream)}
+.info-row{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid rgba(244,239,228,.1)}
+.info-row i{font-size:1.5rem;color:var(--copper-l);flex:none;margin-top:3px}
+.info-row .t{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-family:var(--f-en);opacity:.6;margin-bottom:3px}
+.info-row .v{font-size:1.06rem;font-weight:400}
+.info-row .v .en{font-size:.95rem}
+.visit-map{border-radius:18px;overflow:hidden;box-shadow:var(--shadow);min-height:420px;border:1px solid rgba(244,239,228,.15)}
+.visit-map iframe{width:100%;height:100%;min-height:420px;border:0;filter:saturate(.92)}
+.hours-pill{display:inline-flex;align-items:center;gap:9px;background:rgba(176,130,79,.16);color:var(--copper-l);padding:8px 18px;border-radius:30px;font-size:.9rem;font-weight:500;margin-top:8px}
+.hours-pill .dot{width:8px;height:8px;border-radius:50%;background:#5fbf7a;box-shadow:0 0 0 4px rgba(95,191,122,.25)}
+
+/* footer */
+footer{background:#1a241d;color:var(--cream);padding:64px 0 28px}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:34px;padding-bottom:40px;border-bottom:1px solid rgba(244,239,228,.1)}
+.foot-brand .mark{width:46px;height:46px;margin-bottom:14px}
+.foot-brand b{font-family:var(--f-en-d);letter-spacing:.2em;font-size:1.5rem;direction:ltr;display:block;margin-bottom:8px}
+.foot-brand p{opacity:.7;font-weight:300;max-width:280px;font-size:.95rem}
+.foot-soc{display:flex;gap:12px;margin-top:18px}
+.foot-soc a{width:42px;height:42px;border-radius:50%;border:1px solid rgba(244,239,228,.2);display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:.35s}
+.foot-soc a:hover{background:var(--copper);border-color:var(--copper);transform:translateY(-3px)}
+.foot-col h4{font-family:var(--f-ar-d);font-size:1.1rem;margin-bottom:16px;color:var(--copper-l)}
+.foot-col a,.foot-col p{display:block;opacity:.72;font-weight:300;font-size:.95rem;margin-bottom:10px;transition:.3s}
+.foot-col a:hover{opacity:1;color:var(--copper-l)}
+.foot-bot{text-align:center;padding-top:26px;opacity:.55;font-size:.85rem;font-weight:300}
+.foot-bot .en{font-size:.8rem}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:200;background:rgba(20,28,22,.94);display:none;align-items:center;justify-content:center;padding:30px}
+#lb.open{display:flex}
+#lb img{max-width:90vw;max-height:88vh;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#lb .x{position:absolute;top:24px;left:30px;color:#fff;font-size:2.2rem;cursor:pointer;background:none;border:none}
+
+@media(max-width:880px){
+  .nav-links{display:none}.burger{display:block}
+  .about-grid,.visit-grid{grid-template-columns:1fr;gap:40px}
+  .about-media img{height:420px}
+  .sig-grid{grid-template-columns:1fr;max-width:420px;margin:14px auto 0}
+  .m-grid{grid-template-columns:1fr;gap:2px}
+  .g-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
+  .wide{grid-column:span 2}.tall{grid-row:span 1}
+  .sec{padding:76px 0}
+  .about-badge{right:auto;left:-10px}
+}
+@media(max-width:480px){
+  .g-grid{grid-auto-rows:150px}
+  .hero-cta{flex-direction:column}.btn{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#home" class="brand">
+      <svg class="mark" viewBox="0 0 40 40" fill="none"><g fill="currentColor"><path d="M20 6c2.2 2.6 2.2 6.8 0 9.4-2.2-2.6-2.2-6.8 0-9.4z"/><path d="M20 34c-2.2-2.6-2.2-6.8 0-9.4 2.2 2.6 2.2 6.8 0 9.4z"/><path d="M6 20c2.6-2.2 6.8-2.2 9.4 0-2.6 2.2-6.8 2.2-9.4 0z"/><path d="M34 20c-2.6 2.2-6.8 2.2-9.4 0 2.6-2.2 6.8-2.2 9.4 0z"/><path d="M10.1 10.1c3.4.5 6.3 3.4 6.8 6.8-3.4-.5-6.3-3.4-6.8-6.8z"/><path d="M29.9 29.9c-3.4-.5-6.3-3.4-6.8-6.8 3.4.5 6.3 3.4 6.8 6.8z"/><path d="M29.9 10.1c-.5 3.4-3.4 6.3-6.8 6.8.5-3.4 3.4-6.3 6.8-6.8z"/><path d="M10.1 29.9c.5-3.4 3.4-6.3 6.8-6.8-.5 3.4-3.4 6.3-6.8 6.8z"/><circle cx="20" cy="20" r="2.4"/></g></svg>
+      <b>KATOURA</b>
+    </a>
+    <div class="nav-links">
+      <a href="#about">عن المقهى</a>
+      <a href="#signature">الأبرز</a>
+      <a href="#menu">القائمة</a>
+      <a href="#gallery">المعرض</a>
+      <a href="#visit">الموقع</a>
+    </div>
+    <button class="burger" onclick="openM()" aria-label="القائمة"><i class="ph ph-list"></i></button>
+  </div>
+</nav>
+
+<div id="mnav">
+  <button class="x" onclick="closeM()" aria-label="إغلاق"><i class="ph ph-x"></i></button>
+  <span class="mlogo">KATOURA · كاتورا</span>
+  <a href="#about">عن المقهى</a>
+  <a href="#signature">الأبرز</a>
+  <a href="#menu">القائمة</a>
+  <a href="#gallery">المعرض</a>
+  <a href="#visit">الموقع</a>
+</div>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-in">
+    <span class="tag rv">SPECIALTY COFFEE · TABUK</span>
+    <h1 class="rv d1">كاتورا</h1>
+    <div class="latin rv d1">The Katoura</div>
+    <p class="rv d2">قهوة مختصة في أجواءٍ هادئة تجمع بين البساطة والرُقي — فنجان متوازن، حلوى تُصنع بحب، وركنٌ أخضر يدعوك للسكون في قلب تبوك.</p>
+    <div class="hero-cta rv d3">
+      <a href="#menu" class="btn btn-p"><i class="ph ph-coffee"></i> تصفّح القائمة</a>
+      <a href="#visit" class="btn btn-o"><i class="ph ph-map-pin"></i> زورونا</a>
+    </div>
+  </div>
+  <div class="scroll-c"><span>SCROLL</span><i class="ph ph-caret-down"></i></div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="mq-track">
+    <span>Made with love&nbsp;</span><span>بسبوسة كاتورا&nbsp;</span><span>Specialty Coffee&nbsp;</span><span>قهوة اليوم&nbsp;</span><span>V60&nbsp;</span><span>حلويات طازجة&nbsp;</span>
+    <span>Made with love&nbsp;</span><span>بسبوسة كاتورا&nbsp;</span><span>Specialty Coffee&nbsp;</span><span>قهوة اليوم&nbsp;</span><span>V60&nbsp;</span><span>حلويات طازجة&nbsp;</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="sec about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-txt rv">
+      <span class="kicker">عن المقهى · OUR STORY</span>
+      <h2>مكانٌ هادئ<br>بنكهةٍ صادقة<span class="latin">where calm meets craft</span></h2>
+      <p>كاتورا مقهى قهوةٍ مختصة في حي المصيف بتبوك، يحمل اسم أحد أعرق أصناف البُن. تصميمه يميل إلى البساطة والدفء: الحجر الطبيعي، الأخضر الهادئ، والنباتات التي تمنح المكان روحًا حيّة.</p>
+      <p>نهتم بالتفاصيل الصغيرة — من قهوة اليوم وتحضير الـV60، إلى حلوياتٍ تُقدَّم بحب. مكانٌ مناسب للعوائل ولكل من يبحث عن جلسةٍ هادئة وفنجانٍ متوازن.</p>
+      <p class="sig">Made with love.</p>
+      <div class="feat-row">
+        <div class="feat"><i class="ph ph-leaf"></i> أجواء هادئة</div>
+        <div class="feat"><i class="ph ph-users-three"></i> مناسب للعوائل</div>
+        <div class="feat"><i class="ph ph-coffee-bean"></i> قهوة مختصة</div>
+      </div>
+    </div>
+    <div class="about-media rv d2">
+      <img src="img/interior1.jpg" alt="الجلسات الداخلية في كاتورا">
+      <div class="about-badge"><b class="en-d">4.4</b><span>تقييم الزوّار ★</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE -->
+<section class="sec sig-sec" id="signature">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">الأبرز لدينا · MOST LOVED</span>
+      <h2>نجوم كاتورا<span class="latin">what guests keep coming back for</span></h2>
+    </div>
+    <div class="sig-grid">
+      <article class="sig-card rv d1">
+        <div class="ph"><img src="img/basbousa.jpg" alt="بسبوسة كاتورا"></div>
+        <div class="bd">
+          <div class="star">★ SIGNATURE</div>
+          <h3>بسبوسة كاتورا</h3>
+          <div class="ename">Katura Basbousa</div>
+          <p>نجمة المقهى الأشهر — بسبوسةٌ بطبقةٍ ناعمة وقوامٍ ذائب، الأكثر ذكرًا في تقييمات الزوّار.</p>
+        </div>
+      </article>
+      <article class="sig-card rv d2">
+        <div class="ph"><img src="img/choco.jpg" alt="حلويات كاتورا"></div>
+        <div class="bd">
+          <div class="star">★ SWEETS</div>
+          <h3>تراميسو وبيكان تمر</h3>
+          <div class="ename">Tiramisu &amp; Pecan Dates</div>
+          <p>حلوياتٌ طازجة بلمسةٍ راقية — تراميسو كاتورا، شوكليت، وبيكان بالتمر يرافق فنجانك.</p>
+        </div>
+      </article>
+      <article class="sig-card rv d3">
+        <div class="ph"><img src="img/matcha.jpg" alt="مشروبات كاتورا الباردة"></div>
+        <div class="bd">
+          <div class="star">★ COLD &amp; FRESH</div>
+          <h3>ماتشا وقهوة اليوم</h3>
+          <div class="ename">Matcha &amp; Coffee of the Day</div>
+          <p>ماتشا باردة بلونٍ نابض، إلى جانب قهوة اليوم والـV60 لعشّاق القهوة الصافية.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="sec menu" id="menu">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-inline:auto;text-align:center">
+      <span class="kicker" style="justify-content:center">القائمة · THE MENU</span>
+      <h2>قائمتنا<span class="latin">all prices in Saudi Riyal</span></h2>
+    </div>
+    <div class="tabs rv d1">
+      <button class="tab active" data-p="hot"><i class="ph ph-coffee"></i> ساخنة</button>
+      <button class="tab" data-p="cold"><i class="ph ph-cup-hot"></i> باردة</button>
+      <button class="tab" data-p="sweet"><i class="ph ph-cake"></i> الحلويات</button>
+    </div>
+
+    <div class="panel active" id="hot">
+      <div class="m-grid">
+        <div class="m-item"><div class="nm"><b>إسبرسو</b><span class="e">Espresso</span></div><span class="dots"></span><span class="pr">11</span></div>
+        <div class="m-item"><div class="nm"><b>ماكياتو</b><span class="e">Macchiato</span></div><span class="dots"></span><span class="pr">13</span></div>
+        <div class="m-item"><div class="nm"><b>فلات وايت</b><span class="e">Flat White</span></div><span class="dots"></span><span class="pr">14</span></div>
+        <div class="m-item"><div class="nm"><b>كورتادو</b><span class="e">Cortado</span></div><span class="dots"></span><span class="pr">12</span></div>
+        <div class="m-item"><div class="nm"><b>لاتيه</b><span class="e">Latte</span></div><span class="dots"></span><span class="pr">13</span></div>
+        <div class="m-item"><div class="nm"><b>أمريكانو</b><span class="e">Americano</span></div><span class="dots"></span><span class="pr">12</span></div>
+        <div class="m-item"><div class="nm"><b>كابتشينو</b><span class="e">Cappuccino</span></div><span class="dots"></span><span class="pr">14</span></div>
+        <div class="m-item"><div class="nm"><b>شوكولاتة ساخنة</b><span class="e">Hot Chocolate</span></div><span class="dots"></span><span class="pr">14</span></div>
+        <div class="m-item"><div class="nm"><b>في60 حار</b><span class="e">Hot V60</span></div><span class="dots"></span><span class="pr">17</span></div>
+        <div class="m-item"><div class="nm"><b>سبانش لاتيه حار</b><span class="e">Hot Spanish Latte</span></div><span class="dots"></span><span class="pr">16</span></div>
+        <div class="m-item"><div class="nm"><b>قهوة اليوم</b><span class="e">Coffee of the Day</span></div><span class="dots"></span><span class="pr">10</span></div>
+      </div>
+    </div>
+
+    <div class="panel" id="cold">
+      <div class="m-grid">
+        <div class="m-item"><div class="nm"><b>آيس لاتيه</b><span class="e">Iced Latte</span></div><span class="dots"></span><span class="pr">15</span></div>
+        <div class="m-item"><div class="nm"><b>آيس أمريكانو</b><span class="e">Iced Americano</span></div><span class="dots"></span><span class="pr">14</span></div>
+        <div class="m-item"><div class="nm"><b>آيس فلات وايت</b><span class="e">Ice Flat White</span></div><span class="dots"></span><span class="pr">16</span></div>
+        <div class="m-item"><div class="nm"><b>ماتشا بارد</b><span class="e">Iced Matcha</span></div><span class="dots"></span><span class="pr">22</span></div>
+        <div class="m-item"><div class="nm"><b>في60 بارد</b><span class="e">Iced V60</span></div><span class="dots"></span><span class="pr">18</span></div>
+        <div class="m-item"><div class="nm"><b>قهوة اليوم باردة</b><span class="e">Iced Coffee of the Day</span></div><span class="dots"></span><span class="pr">13</span></div>
+        <div class="m-item"><div class="nm"><b>ألفريدو</b><span class="e">Iced Alfredo</span></div><span class="dots"></span><span class="pr">17</span></div>
+        <div class="m-item"><div class="nm"><b>سبانش لاتيه بارد</b><span class="e">Iced Spanish Latte</span></div><span class="dots"></span><span class="pr">18</span></div>
+        <div class="m-item"><div class="nm"><b>موهيتو بلوبيري</b><span class="e">Blueberry Mojito</span></div><span class="dots"></span><span class="pr">17</span></div>
+        <div class="m-item"><div class="nm"><b>موهيتو فراولة</b><span class="e">Strawberry Mojito</span></div><span class="dots"></span><span class="pr">17</span></div>
+        <div class="m-item"><div class="nm"><b>موهيتو مانجا</b><span class="e">Mango Mojito</span></div><span class="dots"></span><span class="pr">17</span></div>
+        <div class="m-item"><div class="nm"><b>موهيتو باشن فروت</b><span class="e">Passion Fruit Mojito</span></div><span class="dots"></span><span class="pr">17</span></div>
+        <div class="m-item"><div class="nm"><b>كركديه</b><span class="e">Hibiscus</span></div><span class="dots"></span><span class="pr">17</span></div>
+      </div>
+    </div>
+
+    <div class="panel" id="sweet">
+      <div class="m-grid">
+        <div class="m-item"><div class="nm"><b>بسبوسة كاتورا ★</b><span class="e">Katura Basbousa</span></div><span class="dots"></span><span class="pr">20</span></div>
+        <div class="m-item"><div class="nm"><b>تراميسو كاتورا</b><span class="e">Katura Tiramisu</span></div><span class="dots"></span><span class="pr">26</span></div>
+        <div class="m-item"><div class="nm"><b>شوكليت كاتورا</b><span class="e">Katura Chocolate</span></div><span class="dots"></span><span class="pr">24</span></div>
+        <div class="m-item"><div class="nm"><b>تشيز كيك مدريد</b><span class="e">Madrid Cheesecake</span></div><span class="dots"></span><span class="pr">23</span></div>
+        <div class="m-item"><div class="nm"><b>عريكة ميني</b><span class="e">Mini Areika</span></div><span class="dots"></span><span class="pr">15</span></div>
+        <div class="m-item"><div class="nm"><b>أوريجنال تراميسو</b><span class="e">Original Tiramisu</span></div><span class="dots"></span><span class="pr">25</span></div>
+        <div class="m-item"><div class="nm"><b>بيكان تمر</b><span class="e">Pecan Dates</span></div><span class="dots"></span><span class="pr">25</span></div>
+        <div class="m-item"><div class="nm"><b>دبنج بيكان بالكراميل</b><span class="e">Pecan Pudding w/ Caramel</span></div><span class="dots"></span><span class="pr">25</span></div>
+        <div class="m-item"><div class="nm"><b>دولتشي كاتورا</b><span class="e">Dolce Katura</span></div><span class="dots"></span><span class="pr">26</span></div>
+        <div class="m-item"><div class="nm"><b>ماتيلدا</b><span class="e">Matilda</span></div><span class="dots"></span><span class="pr">26</span></div>
+      </div>
+    </div>
+    <p class="m-note">الأسعار بالريال السعودي شاملة الضريبة. القائمة منقولة من لوحة أسعار المقهى وقد تطرأ تحديثات موسمية.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec gallery" id="gallery">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">المعرض · THE SPACE</span>
+      <h2>أجواء كاتورا<span class="latin">a quiet corner in Tabuk</span></h2>
+    </div>
+    <div class="g-grid">
+      <figure class="tall rv"><img src="img/storefront.jpg" alt="واجهة كاتورا"></figure>
+      <figure class="wide rv d1"><img src="img/window.jpg" alt="جلسات بإطلالة"></figure>
+      <figure class="rv d2"><img src="img/cup.jpg" alt="كوب كاتورا"></figure>
+      <figure class="rv d1"><img src="img/counter.jpg" alt="ركن التحضير"></figure>
+      <figure class="tall rv d2"><img src="img/mirror.jpg" alt="ركن المرآة"></figure>
+      <figure class="rv d3"><img src="img/espresso.jpg" alt="إسبرسو"></figure>
+      <figure class="rv"><img src="img/cakes.jpg" alt="حلويات كاتورا"></figure>
+      <figure class="wide rv d1"><img src="img/interior2.jpg" alt="جلسات داخلية"></figure>
+      <figure class="rv d2"><img src="img/table.jpg" alt="طاولة كاتورا"></figure>
+      <figure class="rv d3"><img src="img/box.jpg" alt="حلوى كاتورا"></figure>
+      <figure class="rv"><img src="img/tapestry.jpg" alt="جدارية كاتورا"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="sec visit" id="visit">
+  <div class="wrap visit-grid">
+    <div class="rv">
+      <span class="kicker">الموقع · FIND US</span>
+      <h2>زورونا في تبوك<span class="latin">we'd love to host you</span></h2>
+      <div class="hours-pill"><span class="dot"></span> مفتوح الآن · حتى 2 صباحًا</div>
+      <div class="info-row"><i class="ph ph-map-pin"></i><div><div class="t">العنوان</div><div class="v">عبدالله بن عباس، حي المصيف، تبوك 47321</div></div></div>
+      <div class="info-row"><i class="ph ph-clock"></i><div><div class="t">ساعات العمل</div><div class="v">يوميًا · حتى الساعة <span class="en">2:00 AM</span></div></div></div>
+      <div class="info-row"><i class="ph ph-phone"></i><div><div class="t">الهاتف</div><div class="v"><a href="tel:+966591959730" class="en">059 195 9730</a></div></div></div>
+      <div class="info-row"><i class="ph ph-instagram-logo"></i><div><div class="t">إنستغرام</div><div class="v"><a href="https://instagram.com/katura_cafe" target="_blank" rel="noopener" class="en">@katura_cafe</a></div></div></div>
+      <a href="https://maps.google.com/?q=Katura+coffee+Tabuk" target="_blank" rel="noopener" class="btn btn-p" style="margin-top:26px"><i class="ph ph-navigation-arrow"></i> الاتجاهات على الخريطة</a>
+    </div>
+    <div class="visit-map rv d2">
+      <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=28.4396827,36.524996&z=16&output=embed" title="موقع كاتورا"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <svg class="mark" viewBox="0 0 40 40" fill="none"><g fill="var(--copper-l)"><path d="M20 6c2.2 2.6 2.2 6.8 0 9.4-2.2-2.6-2.2-6.8 0-9.4z"/><path d="M20 34c-2.2-2.6-2.2-6.8 0-9.4 2.2 2.6 2.2 6.8 0 9.4z"/><path d="M6 20c2.6-2.2 6.8-2.2 9.4 0-2.6 2.2-6.8 2.2-9.4 0z"/><path d="M34 20c-2.6 2.2-6.8 2.2-9.4 0 2.6-2.2 6.8-2.2 9.4 0z"/><path d="M10.1 10.1c3.4.5 6.3 3.4 6.8 6.8-3.4-.5-6.3-3.4-6.8-6.8z"/><path d="M29.9 29.9c-3.4-.5-6.3-3.4-6.8-6.8 3.4.5 6.3 3.4 6.8 6.8z"/><path d="M29.9 10.1c-.5 3.4-3.4 6.3-6.8 6.8.5-3.4 3.4-6.3 6.8-6.8z"/><path d="M10.1 29.9c.5-3.4 3.4-6.3 6.8-6.8-.5 3.4-3.4 6.3-6.8 6.8z"/><circle cx="20" cy="20" r="2.4"/></g></svg>
+        <b>KATOURA</b>
+        <p>قهوة مختصة وحلويات تُصنع بحب — في ركنٍ هادئ بحي المصيف، تبوك.</p>
+        <div class="foot-soc">
+          <a href="https://instagram.com/katura_cafe" target="_blank" rel="noopener" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          <a href="tel:+966591959730" aria-label="Phone"><i class="ph ph-phone"></i></a>
+          <a href="https://maps.google.com/?q=Katura+coffee+Tabuk" target="_blank" rel="noopener" aria-label="Map"><i class="ph ph-map-pin"></i></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>روابط</h4>
+        <a href="#about">عن المقهى</a>
+        <a href="#signature">الأبرز</a>
+        <a href="#menu">القائمة</a>
+        <a href="#gallery">المعرض</a>
+      </div>
+      <div class="foot-col">
+        <h4>تواصل</h4>
+        <p class="en" style="direction:ltr">059 195 9730</p>
+        <p>عبدالله بن عباس</p>
+        <p>حي المصيف، تبوك 47321</p>
+        <p>يوميًا · حتى 2 صباحًا</p>
+      </div>
+    </div>
+    <div class="foot-bot">© 2026 كاتورا للقهوة المختصة · <span class="en">KATOURA Specialty Coffee · Tabuk</span></div>
+  </div>
+</footer>
+
+<div id="lb"><button class="x" onclick="closeLB()">&times;</button><img src="" alt=""></div>
+
+<script>
+// nav scroll
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+// mobile nav
+function openM(){document.getElementById('mnav').classList.add('open');document.body.style.overflow='hidden'}
+function closeM(){document.getElementById('mnav').classList.remove('open');document.body.style.overflow=''}
+document.querySelectorAll('#mnav a').forEach(a=>a.addEventListener('click',closeM));
+// smooth anchor offset
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1){const t=document.querySelector(id);if(t){e.preventDefault();closeM();scrollTo({top:t.getBoundingClientRect().top+scrollY-64,behavior:'smooth'})}}})});
+// tabs
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');document.getElementById(t.dataset.p).classList.add('active');
+}));
+// lightbox
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('.g-grid figure img').forEach(img=>img.addEventListener('click',()=>{lbi.src=img.src;lbi.alt=img.alt;lb.classList.add('open');document.body.style.overflow='hidden'}));
+function closeLB(){lb.classList.remove('open');document.body.style.overflow=''}
+lb.addEventListener('click',e=>{if(e.target===lb)closeLB()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeLB()});
+// reveal (FIXED: threshold 0 + safety + load fallback)
+const els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver((ent)=>ent.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:0,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(el=>io.observe(el));
+  const safety=()=>document.querySelectorAll('.rv:not(.in)').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight+200)e.classList.add('in')});
+  addEventListener('scroll',safety,{passive:true});
+  addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('.rv:not(.in)').forEach(e=>e.classList.add('in')),1800));
+}else{els.forEach(el=>el.classList.add('in'));}
+</script>
+</body>
+</html>
